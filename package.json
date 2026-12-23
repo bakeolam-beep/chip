@@ -1,0 +1,17 @@
+{
+  "name": "chip",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CHIP — Community Health Intelligence Platform",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r dev --parallel",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  }
+}
