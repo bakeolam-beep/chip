@@ -1,0 +1,1 @@
+// @chip/dashboard placeholder — Next.js app lands in WP-4+

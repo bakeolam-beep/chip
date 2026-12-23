@@ -22,3 +22,15 @@ pnpm install
 ```
 
 See [docs/](docs/) for architecture, API, database, product, clinical governance, and security documentation.
+
+## Workspace Packages
+
+- @chip/mobile — CHW mobile app (Ionic React + Capacitor). Placeholder.
+- @chip/dashboard — Case & Referral Ops and Programme Management (Next.js). Placeholder.
+- @chip/api — NestJS API. Placeholder.
+- @chip/contracts — Shared TypeScript types.
+- @chip/domain — Business logic and sync semantics. Placeholder.
+- @chip/validation — Zod schemas.
+- @chip/design-tokens — Design tokens and Tailwind config from UI mockups.
+- @chip/api-client — Typed API client. Placeholder.
+- @chip/utilities — Shared helpers.

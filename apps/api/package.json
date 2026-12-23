@@ -1,0 +1,15 @@
+{
+  "name": "@chip/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "build": "echo no-build-yet"
+  },
+  "dependencies": {
+    "@chip/contracts": "workspace:*",
+    "@chip/domain": "workspace:*",
+    "@chip/validation": "workspace:*"
+  }
+}
