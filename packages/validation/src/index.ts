@@ -3,11 +3,21 @@ import type {
   Organization,
   Programme,
   User,
-  Role
+  Role,
+  UUID,
+  IsoDateTime
 } from '@chip/contracts';
 
-const uuidSchema = z.string().uuid();
-const isoDateTimeSchema = z.string().datetime();
+// Single documented cast. Zod infers `string` for .uuid() and .datetime();
+// @chip/contracts brands UUID and IsoDateTime as nominal types
+// (string & { __brand: ... }). The cast lives at the schema source, not at
+// each assertion, so downstream schemas infer UUID/IsoDateTime naturally and
+// the _check assertions below become genuine compatibility checks.
+const uuidSchema: z.ZodType<UUID> =
+  z.string().uuid() as unknown as z.ZodType<UUID>;
+
+const isoDateTimeSchema: z.ZodType<IsoDateTime> =
+  z.string().datetime() as unknown as z.ZodType<IsoDateTime>;
 
 export const roleSchema = z.enum([
   'super_admin',
@@ -48,13 +58,14 @@ export const userSchema = z.object({
   updatedAt: isoDateTimeSchema
 });
 
-// Type-level compatibility assertions. Do not remove.
-const _organizationCheck: Organization = ({} as z.infer<typeof organizationSchema>) as Organization;
-const _programmeCheck: Programme = ({} as z.infer<typeof programmeSchema>) as Programme;
-const _userCheck: User = ({} as z.infer<typeof userSchema>) as User;
-const _roleCheck: Role = ({} as z.infer<typeof roleSchema>) as Role;
+// Type-level compatibility assertions. These now verify that each schema's
+// inferred output type is assignable to its contract type. If a schema is
+// later edited so its shape no longer matches the contract, typecheck fails.
+const _organizationCheck: Organization = {} as z.infer<typeof organizationSchema>;
+const _programmeCheck: Programme = {} as z.infer<typeof programmeSchema>;
+const _userCheck: User = {} as z.infer<typeof userSchema>;
+const _roleCheck: Role = {} as z.infer<typeof roleSchema>;
 
-// Reference the assertions so noUnusedLocals does not complain.
 void _organizationCheck;
 void _programmeCheck;
 void _userCheck;
