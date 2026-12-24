@@ -1,0 +1,22 @@
+export const redactPaths = Object.keys([
+  'email',
+  'phone',
+  'phoneNumber',
+  'name',
+  'firstName',
+  'lastName',
+  'patientId',
+  'householdId',
+  'address',
+  'gpsLat',
+  'gpsLng',
+  'latitude',
+  'longitude',
+  'dob',
+  'dateOfBirth',
+]).flatMap((key) => [
+  key,
+  `*.${key}`,
+  `*.*.${key}`,
+  `req.body.${key}`,
+]);
