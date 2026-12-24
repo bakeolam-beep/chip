@@ -1,5 +1,13 @@
-import { index, sql } from 'drizzle-orm';
-import { integer, pgEnum, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import {
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from 'drizzle-orm/pg-core';
 
 export const orgTypeEnum = pgEnum('org_type', ['ngo', 'government', 'facility', 'other']);
 export const orgStatusEnum = pgEnum('org_status', ['active', 'archived']);
@@ -25,7 +33,7 @@ export const programmes = pgTable('programmes', {
   clinical_protocol_version: text('clinical_protocol_version').notNull(),
   created_at: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
   updated_at: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
-}, (table) => [index('idx_programmes_org', table.organisation_id)]);
+}, (table) => [index('idx_programmes_org').on(table.organisation_id)]);
 
 export const lgas = pgTable('lgas', {
   id: uuid('id').primaryKey(),
@@ -41,7 +49,7 @@ export const wards = pgTable('wards', {
   name: text('name').notNull(),
   created_at: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
   updated_at: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
-}, (table) => [index('idx_wards_lga', table.lga_id)]);
+}, (table) => [index('idx_wards_lga').on(table.lga_id)]);
 
 export const communities = pgTable('communities', {
   id: uuid('id').primaryKey(),
@@ -50,7 +58,7 @@ export const communities = pgTable('communities', {
   population: integer('population'),
   created_at: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
   updated_at: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
-}, (table) => [index('idx_communities_ward', table.ward_id)]);
+}, (table) => [index('idx_communities_ward').on(table.ward_id)]);
 
 export const users = pgTable('users', {
   id: uuid('id').primaryKey(),
@@ -63,8 +71,8 @@ export const users = pgTable('users', {
   created_at: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
   updated_at: timestamp('updated_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
 }, (table) => [
-  index('idx_users_org', table.organisation_id),
-  index('idx_users_email_lower', sql`lower(${table.email})`),
+  index('idx_users_org').on(table.organisation_id),
+  index('idx_users_email_lower').on(sql`lower(${table.email})`),
 ]);
 
 export const user_assignments = pgTable('user_assignments', {
@@ -74,9 +82,9 @@ export const user_assignments = pgTable('user_assignments', {
   community_id: uuid('community_id').references(() => communities.id),
   created_at: timestamp('created_at', { withTimezone: true, mode: 'string' }).notNull().default(sql`now()`),
 }, (table) => [
-  index('idx_user_assignments_user', table.user_id),
-  index('idx_user_assignments_programme', table.programme_id),
-  index('idx_user_assignments_community', table.community_id),
+  index('idx_user_assignments_user').on(table.user_id),
+  index('idx_user_assignments_programme').on(table.programme_id),
+  index('idx_user_assignments_community').on(table.community_id),
 ]);
 
 export type Organisation = typeof organisations.$inferSelect;
