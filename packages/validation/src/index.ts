@@ -5,7 +5,12 @@ import type {
   User,
   Role,
   UUID,
-  IsoDateTime
+  IsoDateTime,
+  UserAssignment,
+  Lga,
+  Ward,
+  Community,
+  Login
 } from '@chip/contracts';
 
 // Single documented cast. Zod infers `string` for .uuid() and .datetime();
@@ -58,6 +63,44 @@ export const userSchema = z.object({
   updatedAt: isoDateTimeSchema
 });
 
+export const userAssignmentSchema = z.object({
+  id: uuidSchema,
+  userId: uuidSchema,
+  programmeId: uuidSchema,
+  communityId: uuidSchema.nullable(),
+  createdAt: isoDateTimeSchema
+});
+
+export const lgaSchema = z.object({
+  id: uuidSchema,
+  name: z.string().min(1),
+  state: z.string().min(1),
+  createdAt: isoDateTimeSchema,
+  updatedAt: isoDateTimeSchema
+});
+
+export const wardSchema = z.object({
+  id: uuidSchema,
+  lgaId: uuidSchema,
+  name: z.string().min(1),
+  createdAt: isoDateTimeSchema,
+  updatedAt: isoDateTimeSchema
+});
+
+export const communitySchema = z.object({
+  id: uuidSchema,
+  wardId: uuidSchema,
+  name: z.string().min(1),
+  population: z.number().int().nonnegative().nullable(),
+  createdAt: isoDateTimeSchema,
+  updatedAt: isoDateTimeSchema
+});
+
+export const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(1)
+});
+
 // Type-level compatibility assertions. These now verify that each schema's
 // inferred output type is assignable to its contract type. If a schema is
 // later edited so its shape no longer matches the contract, typecheck fails.
@@ -65,8 +108,18 @@ const _organizationCheck: Organization = {} as z.infer<typeof organizationSchema
 const _programmeCheck: Programme = {} as z.infer<typeof programmeSchema>;
 const _userCheck: User = {} as z.infer<typeof userSchema>;
 const _roleCheck: Role = {} as z.infer<typeof roleSchema>;
+const _userAssignmentCheck: UserAssignment = {} as z.infer<typeof userAssignmentSchema>;
+const _lgaCheck: Lga = {} as z.infer<typeof lgaSchema>;
+const _wardCheck: Ward = {} as z.infer<typeof wardSchema>;
+const _communityCheck: Community = {} as z.infer<typeof communitySchema>;
+const _loginCheck: Login = {} as z.infer<typeof loginSchema>;
 
 void _organizationCheck;
 void _programmeCheck;
 void _userCheck;
 void _roleCheck;
+void _userAssignmentCheck;
+void _lgaCheck;
+void _wardCheck;
+void _communityCheck;
+void _loginCheck;

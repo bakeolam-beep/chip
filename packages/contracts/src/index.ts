@@ -46,3 +46,41 @@ export interface User {
   createdAt: IsoDateTime;
   updatedAt: IsoDateTime;
 }
+
+export interface UserAssignment {
+  id: UUID;
+  userId: UUID;
+  programmeId: UUID;
+  communityId: UUID | null;
+  createdAt: IsoDateTime;
+}
+
+export interface Lga {
+  id: UUID;
+  name: string;
+  state: string;
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime;
+}
+
+export interface Ward {
+  id: UUID;
+  lgaId: UUID;
+  name: string;
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime;
+}
+
+export interface Community {
+  id: UUID;
+  wardId: UUID;
+  name: string;
+  population: number | null;
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime;
+}
+
+export type Login = {
+  email: string;
+  password: string;
+};
