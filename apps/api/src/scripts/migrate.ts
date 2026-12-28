@@ -5,10 +5,7 @@ import { resolve } from 'node:path';
 
 async function main(): Promise<void> {
   config({ path: resolve(process.cwd(), '../../.env') });
-<<<<<<< HEAD
 
-=======
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765
   const url = process.env.DATABASE_URL;
   if (!url) {
     throw new Error('DATABASE_URL is not set');
@@ -21,8 +18,4 @@ async function main(): Promise<void> {
   await pool.end();
 }
 
-<<<<<<< HEAD
 void main();
-=======
-void main();
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765

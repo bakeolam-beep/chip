@@ -32,8 +32,4 @@ export async function migrate(pool: Pool, migrationsDir: string): Promise<void> 
       client.release();
     }
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765

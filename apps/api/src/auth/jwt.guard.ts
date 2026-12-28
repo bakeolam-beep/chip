@@ -1,14 +1,5 @@
-<<<<<<< HEAD
 import type { CanActivate, ExecutionContext } from '@nestjs/common';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-=======
-import {
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
-import type { CanActivate } from '@nestjs/common';
-import type { ExecutionContext } from '@nestjs/common';
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
@@ -38,8 +29,4 @@ export class JwtGuard implements CanActivate {
       throw new UnauthorizedException('Invalid or expired token');
     }
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765
