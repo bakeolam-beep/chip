@@ -116,6 +116,7 @@ export class AuthService {
       status: row.status as UserStatus,
       createdAt: row.created_at.toISOString() as IsoDateTime,
       updatedAt: row.updated_at.toISOString() as IsoDateTime,
+      sub: row.id,
     };
   }
 

@@ -45,6 +45,7 @@ export interface User {
   status: UserStatus;
   createdAt: IsoDateTime;
   updatedAt: IsoDateTime;
+  sub: string;
 }
 
 export interface UserAssignment {

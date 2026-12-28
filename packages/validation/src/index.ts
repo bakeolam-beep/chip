@@ -57,6 +57,7 @@ export const userSchema = z.object({
   organizationId: uuidSchema,
   email: z.string().email(),
   name: z.string().min(1),
+  sub: uuidSchema,
   role: roleSchema,
   status: z.enum(['active', 'invited', 'deactivated']),
   createdAt: isoDateTimeSchema,
