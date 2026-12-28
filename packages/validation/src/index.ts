@@ -122,8 +122,4 @@ void _userAssignmentCheck;
 void _lgaCheck;
 void _wardCheck;
 void _communityCheck;
-<<<<<<< HEAD
 void _loginCheck;
-=======
-void _loginCheck;
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765

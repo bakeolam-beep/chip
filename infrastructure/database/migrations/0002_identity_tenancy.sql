@@ -75,8 +75,4 @@ CREATE TABLE user_assignments (
 );
 CREATE INDEX idx_user_assignments_user ON user_assignments(user_id);
 CREATE INDEX idx_user_assignments_programme ON user_assignments(programme_id);
-<<<<<<< HEAD
 CREATE INDEX idx_user_assignments_community ON user_assignments(community_id);
-=======
-CREATE INDEX idx_user_assignments_community ON user_assignments(community_id);
->>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765
