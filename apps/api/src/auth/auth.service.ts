@@ -57,4 +57,8 @@ export class AuthService {
     });
     return { access_token };
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765

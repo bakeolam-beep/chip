@@ -93,4 +93,8 @@ export type Lga = typeof lgas.$inferSelect;
 export type Ward = typeof wards.$inferSelect;
 export type Community = typeof communities.$inferSelect;
 export type User = typeof users.$inferSelect;
+<<<<<<< HEAD
 export type UserAssignment = typeof user_assignments.$inferSelect;
+=======
+export type UserAssignment = typeof user_assignments.$inferSelect;
+>>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765

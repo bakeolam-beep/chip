@@ -83,10 +83,12 @@ export interface Community {
 export type Login = {
   email: string;
   password: string;
+<<<<<<< HEAD
 };
 
 export interface LoginResponse {
-  access_token: string;
+  accessToken: string;
+  user: User;
 }
 
 export interface MeResponse {
@@ -95,3 +97,6 @@ export interface MeResponse {
   organisationId: UUID;
   role?: string;
 }
+=======
+};
+>>>>>>> 011b71a97e9024c0067acbcf19dfbee1864c5765
